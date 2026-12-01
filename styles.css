@@ -1479,7 +1479,7 @@ footer a:hover { text-decoration: underline; }
 .path-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .path-num { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: var(--red); color: var(--white); font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; display: grid; place-items: center; }
 .path-kicker { font-family: var(--font-display); font-weight: 700; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--grey-lt); }
-.path-step h3 { font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; text-transform: uppercase; line-height: 1; margin-bottom: 10px; }
+.path-step h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.65rem; text-transform: uppercase; letter-spacing: .05em; line-height: 1.05; margin-bottom: 10px; }
 .path-step p { color: var(--grey-lt); font-size: .98rem; margin-bottom: 10px; }
 .path-step p strong { color: var(--white); }
 .path-small { font-size: .9rem !important; color: var(--grey) !important; }
@@ -1529,3 +1529,10 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 860px) { .parents-grid { grid-template-columns: 1fr; } }
 
 .tier-note { font-size: .88rem; color: var(--grey); margin: -4px 0 18px; text-align: left; }
+
+/* ─── HEADINGS: bold but readable (Dec 2026) ───────────────────── */
+.section-title { font-weight: 700; letter-spacing: .03em; }
+.tier-name { font-weight: 700; }
+.quote-band blockquote, .meet blockquote { font-weight: 700; letter-spacing: .02em; }
+.ticket-title { font-weight: 700; letter-spacing: .03em; }
+.need-box h3 { font-weight: 700; letter-spacing: .05em; }
