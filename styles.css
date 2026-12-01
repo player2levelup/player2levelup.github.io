@@ -1536,3 +1536,5 @@ footer a:hover { text-decoration: underline; }
 .quote-band blockquote, .meet blockquote { font-weight: 700; letter-spacing: .02em; }
 .ticket-title { font-weight: 700; letter-spacing: .03em; }
 .need-box h3 { font-weight: 700; letter-spacing: .05em; }
+/* Prices match the headings */
+.path-price, .tier-price .amount, .price-big, .event-price { font-weight: 700; letter-spacing: .03em; }
