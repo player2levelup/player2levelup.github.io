@@ -641,6 +641,11 @@ nav {
   border-color: #5865F2;
 }
 
+.mode-meet {
+  background: #00832D;
+  border-color: #00832D;
+}
+
 /* ─── DISCORD CTA ───────────────────────────────────────────────── */
 .discord-cta {
   background: var(--bg2);
@@ -1580,3 +1585,9 @@ footer a:hover { text-decoration: underline; }
 .path { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .path-foot { justify-content: flex-start; }
 @media (max-width: 900px) { .path { grid-template-columns: 1fr; gap: 14px; } }
+
+/* ─── MEET RORY: photo ─── */
+.rory-photo { margin: 0 0 10px; justify-self: start; width: 100%; max-width: 340px; background: #f4f2ee; padding: 12px 12px 14px; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+.rory-photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.rory-photo figcaption { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #111; text-align: center; margin-top: 10px; font-size: 1.15rem; }
+@media (max-width: 900px) { .rory-photo { justify-self: center; max-width: 300px; } }
