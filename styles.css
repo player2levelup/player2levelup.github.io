@@ -1591,3 +1591,44 @@ footer a:hover { text-decoration: underline; }
 .rory-photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .rory-photo figcaption { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #111; text-align: center; margin-top: 10px; font-size: 1.15rem; }
 @media (max-width: 900px) { .rory-photo { justify-self: center; max-width: 300px; } }
+
+/* ─── TWO WAYS TO BOOK + FUNDED ENQUIRIES ─── */
+.routes-label { font-family: var(--font-display); font-size: .85rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--grey); margin-bottom: 12px; }
+.routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.route { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--red); border-radius: 6px; padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.route-funded { border-top-color: var(--white); }
+.route-kicker { font-family: var(--font-display); font-weight: 700; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.route-funded .route-kicker { color: var(--white); }
+.route-price { font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; text-transform: uppercase; line-height: 1.1; }
+.route-price span { font-size: 2rem; color: var(--white); }
+.route-text { color: var(--grey-lt); font-size: .95rem; flex: 1; }
+.route .btn-primary, .route .btn-secondary { text-align: center; padding: 12px 18px; margin-top: 6px; }
+@media (max-width: 520px) { .routes { grid-template-columns: 1fr; } }
+
+.funded { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; padding: 80px clamp(16px, 5vw, 80px); background: var(--bg2); border-top: 1px solid var(--border); }
+.funded-text > p:not(.section-eyebrow) { color: var(--grey-lt); font-size: 1.05rem; margin-bottom: 22px; max-width: 540px; }
+.funded-text .section-title { margin-bottom: 16px; }
+.funded-alt { font-size: .98rem !important; }
+.funded-alt a { color: var(--white); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.enquiry { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; min-width: 0; }
+.enquiry .full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-family: var(--font-display); font-weight: 700; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grey-lt); }
+.field label small { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-weight: 400; color: var(--grey); font-size: .85rem; }
+.enquiry em { color: var(--red); font-style: normal; }
+.field input, .field select, .field textarea { width: 100%; background: var(--bg); color: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 11px 12px; font: inherit; font-size: 1rem; }
+.field textarea { resize: vertical; min-height: 84px; }
+.field input::placeholder, .field textarea::placeholder { color: #666; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
+.field .invalid, .consent.invalid span { border-color: var(--red); }
+.consent { display: flex; gap: 10px; align-items: flex-start; color: var(--grey-lt); font-size: .95rem; cursor: pointer; }
+.consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--red); flex-shrink: 0; }
+.enquiry-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.enquiry-foot .btn-primary { border: none; cursor: pointer; }
+.enquiry-foot .btn-primary[disabled] { opacity: .6; cursor: wait; }
+.enquiry-status { color: var(--grey-lt); font-size: .98rem; }
+.enquiry-status.ok { color: var(--white); }
+.enquiry-status.err { color: #ff6b6b; }
+@media (max-width: 900px) { .funded { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .enquiry { grid-template-columns: 1fr; } }
+.funded .section-title .line-red { color: var(--red); display: block; }

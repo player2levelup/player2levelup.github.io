@@ -102,3 +102,48 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   window.addEventListener('resize', alignTierTags);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignTierTags);
 })();
+
+/* Funded sessions enquiry: sends to Rory's Google Form, which emails him */
+(function () {
+  var form = document.getElementById('enquiry-form');
+  if (!form) return;
+  var status = document.getElementById('enquiry-status');
+  var URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfljkJBb5eUcRI7xhNPviCKMLUCrQW_qrn9hRZj16Am47SaIw/formResponse';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = [];
+    [].slice.call(form.querySelectorAll('[required]')).forEach(function (el) {
+      var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+      var target = el.type === 'checkbox' ? el.parentNode : el;
+      target.classList.toggle('invalid', !ok);
+      if (!ok) bad.push(el);
+    });
+    if (bad.length) {
+      status.className = 'enquiry-status err';
+      status.textContent = 'Please fill in the boxes marked *.';
+      bad[0].focus();
+      return;
+    }
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.className = 'enquiry-status';
+    status.textContent = 'Sending…';
+    var data = new URLSearchParams();
+    [].slice.call(form.elements).forEach(function (el) {
+      if (!el.name) return;
+      if (el.type === 'checkbox' && !el.checked) return;
+      if (el.value.trim() !== '') data.append(el.name, el.value.trim());
+    });
+    fetch(URL, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function () {
+        form.reset();
+        status.className = 'enquiry-status ok';
+        status.textContent = 'Thanks! Your enquiry has been sent. Rory will get back to you soon.';
+      })
+      .catch(function () {
+        status.className = 'enquiry-status err';
+        status.textContent = 'Sorry, that didn\'t send. Please email player2levelup@gmail.com instead.';
+      })
+      .then(function () { btn.disabled = false; });
+  });
+})();
