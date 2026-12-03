@@ -1632,3 +1632,12 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 900px) { .funded { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .enquiry { grid-template-columns: 1fr; } }
 .funded .section-title .line-red { color: var(--red); display: block; }
+
+/* ─── MEET RORY: qualifications ─── */
+.quals { display: grid; gap: 10px; margin: 22px 0 6px; max-width: 540px; }
+.quals-label { font-family: var(--font-display); font-size: .85rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--grey); }
+.qual { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 6px; padding: 14px 16px; min-width: 0; }
+.qual-icon { font-size: 1.4rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+.qual strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: .04em; text-transform: uppercase; color: var(--white); }
+.qual p { color: var(--grey-lt); font-size: .95rem; margin-top: 2px; }
+.quals-note { color: var(--grey); font-size: .85rem; }
